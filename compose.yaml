@@ -1,0 +1,27 @@
+# Copy .env.example to .env and set SHARE_DIR, then: docker compose up -d --build
+services:
+  file-host:
+    build: .
+    image: file-host:local
+    # If SHARE_DIR is on a network or late-mounting disk, the app waits 30s and
+    # exits while the folder is missing or empty; this policy keeps restarting
+    # it, and the first start after the mount appears serves the files.
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8080}:8080"
+    environment:
+      FILE_HOST_SHARE: /srv/files
+    volumes:
+      - ${SHARE_DIR:-./sample-files}:/srv/files:ro
+      # Background image and custom folder logos.
+      - ./images:/app/images:ro
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: local
+      options:
+        max-size: "10m"
+        max-file: "3"

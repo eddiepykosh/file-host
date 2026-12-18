@@ -1,0 +1,578 @@
+/* File Host. Visual design kept from the original tutorialzine-based UI. */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: #373743 url("../images/background.jpg") center / cover no-repeat fixed;
+  font: 14px Arial, Helvetica, sans-serif;
+}
+
+body {
+  overflow-x: clip; /* the fade-in scales tiles up briefly */
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- layout ---------- */
+
+.filemanager {
+  width: 95%;
+  max-width: 1340px;
+  position: relative;
+  margin: 100px auto 50px;
+}
+
+/* ---------- breadcrumbs ---------- */
+
+.breadcrumbs {
+  color: #fff;
+  margin-left: 20px;
+  margin-right: 60px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 35px;
+  overflow-wrap: anywhere;
+}
+
+.breadcrumbs a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.breadcrumbs a:hover,
+.breadcrumbs a:focus-visible {
+  text-decoration: underline;
+}
+
+.breadcrumbs .arrow {
+  color: #6a6a72;
+  line-height: 20px;
+}
+
+/* ---------- search ---------- */
+
+.search {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  height: 44px;
+}
+
+.search input[type="search"] {
+  display: none;
+  width: 250px;
+  height: 44px;
+  padding: 0 10px 0 20px;
+  border: none;
+  border-radius: 2px;
+  outline: none;
+  color: #4d535e;
+  background-color: #fff;
+  font-size: 16px;
+  appearance: none;
+}
+
+.search input::placeholder {
+  color: #4d535e;
+  opacity: 1;
+}
+
+.search.open input[type="search"] {
+  display: block;
+}
+
+.search.open .search-toggle {
+  display: none;
+}
+
+/* Magnifier drawn in CSS, as before. */
+.search-toggle {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.search-toggle::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  right: 8px;
+  width: 10px;
+  height: 11px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+}
+
+.search-toggle::after {
+  content: "";
+  position: absolute;
+  top: 23px;
+  right: 6px;
+  width: 3px;
+  height: 10px;
+  border-radius: 2px;
+  background-color: #fff;
+  transform: rotate(-45deg);
+}
+
+.search-toggle:focus-visible {
+  outline: 2px solid #a0d4e4;
+}
+
+/* ---------- buttons ---------- */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 200px;
+  margin: 40px 0 0 10px;
+  padding: 15px 32px;
+  border: none;
+  border-radius: 3px;
+  color: #fff;
+  background-color: #373743;
+  font-size: 16px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.button svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+.button:hover,
+.button:focus-visible {
+  background-color: #42424e;
+}
+
+/* ---------- tiles ---------- */
+
+.data {
+  margin-top: 60px;
+}
+
+.data.animated {
+  animation: showSlowly 700ms;
+}
+
+.data li {
+  position: relative;
+  display: inline-block;
+  width: 307px;
+  height: 118px;
+  margin: 10px;
+  padding: 0.3em;
+  overflow: hidden;
+  list-style: none;
+  vertical-align: top;
+  border-radius: 3px;
+  background-color: #373743;
+  transition: background-color 0.3s;
+}
+
+.data li:hover,
+.data li:focus-within {
+  background-color: #42424e;
+}
+
+.data li a {
+  position: absolute;
+  inset: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.data li a:focus-visible {
+  outline: 2px solid #a0d4e4;
+  outline-offset: -2px;
+}
+
+.data .name {
+  position: absolute;
+  top: 40px;
+  width: 150px;
+  overflow: hidden;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 20px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.data .details {
+  position: absolute;
+  top: 64px;
+  color: #b6c1c9;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* Custom folder logo and image thumbnails. */
+.data .logo {
+  display: inline-block;
+  width: 100px;
+  height: 100px;
+  margin: 5px;
+  border-radius: 8px;
+  object-fit: cover;
+  vertical-align: top;
+}
+
+.data .thumb {
+  display: inline-block;
+  width: 60px;
+  height: 70px;
+  margin: 20px 30px 0 25px;
+  border-radius: 8px;
+  object-fit: cover;
+  vertical-align: top;
+}
+
+/* ---------- empty state ---------- */
+
+.nothingfound {
+  width: 23em;
+  height: 21em;
+  margin: 0 auto;
+  border-radius: 10px;
+  background-color: #373743;
+  animation: showSlowly 700ms;
+}
+
+.nothingfound .nofiles {
+  position: relative;
+  top: 3em;
+  width: 11em;
+  height: 11em;
+  margin: 30px auto;
+  border-radius: 50%;
+  background-color: #d72f6e;
+  line-height: 11.4em;
+}
+
+.nothingfound .nofiles::after {
+  content: "×";
+  position: absolute;
+  right: 0;
+  margin-right: 0.092em;
+  color: #fff;
+  font-size: 14em;
+}
+
+.nothingfound span {
+  position: relative;
+  top: 2em;
+  display: block;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.load-error {
+  margin: 40px 20px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* ---------- icons (pure CSS, as before) ---------- */
+
+.icon {
+  --tab: #a4a7ac;
+  --fold: #dadde1;
+  font-size: 23px;
+}
+
+.icon.folder {
+  display: inline-block;
+  margin: 1em;
+  overflow: hidden;
+}
+
+.icon.folder::before {
+  content: "";
+  float: left;
+  width: 1.5em;
+  height: 0.45em;
+  margin-left: 0.07em;
+  margin-bottom: -0.07em;
+  border-radius: 0.1em 0.1em 0 0;
+  background-color: #7ba1ad;
+  box-shadow: 1.25em 0.25em 0 0 #7ba1ad;
+}
+
+.icon.folder::after {
+  content: "";
+  float: left;
+  clear: left;
+  width: 3em;
+  height: 2.25em;
+  border-radius: 0.1em;
+  background-color: #a0d4e4;
+}
+
+.icon.folder.full::before {
+  height: 0.55em;
+}
+
+.icon.folder.full::after {
+  height: 2.15em;
+  box-shadow: 0 -0.12em 0 0 #fff;
+}
+
+.icon.file {
+  position: relative;
+  z-index: 0;
+  display: inline-block;
+  width: 2.5em;
+  height: 3em;
+  margin: 0.9em 1.2em 0.8em 1.3em;
+  overflow: hidden;
+  border-radius: 0.25em;
+  color: #fff;
+  font-size: 23px;
+  line-height: 3em;
+  text-align: center;
+  box-shadow: 1.74em -2.1em 0 0 var(--tab) inset;
+}
+
+.icon.file::first-line {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.icon.file::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -34.5px;
+  right: -4px;
+  border-bottom: 2.6em solid var(--fold);
+  border-right: 2.22em solid transparent;
+}
+
+.f-avi, .f-flv, .f-mkv, .f-mov, .f-mpeg, .f-mpg, .f-mp4, .f-m4v, .f-webm, .f-wmv {
+  --tab: #7e70ee;
+  --fold: #5649c1;
+}
+
+.f-mp2, .f-mp3, .f-m3u, .f-wma, .f-xls, .f-xlsx {
+  --tab: #5bab6e;
+  --fold: #448353;
+}
+
+.f-doc, .f-docx, .f-psd {
+  --tab: #03689b;
+  --fold: #2980b9;
+}
+
+.f-gif, .f-jpg, .f-jpeg, .f-pdf, .f-png {
+  --tab: #e15955;
+  --fold: #c6393f;
+}
+
+.f-deb, .f-dmg, .f-gz, .f-rar, .f-zip, .f-7z {
+  --tab: #867c75;
+  --fold: #685f58;
+}
+
+.f-html, .f-rtf, .f-xml, .f-xhtml {
+  --tab: #a94bb7;
+  --fold: #d65de8;
+}
+
+.f-js {
+  --tab: #d0c54d;
+  --fold: #a69f4e;
+}
+
+.f-css, .f-sass, .f-scss {
+  --tab: #44afa6;
+  --fold: #30837c;
+}
+
+/* ---------- preview dialog ---------- */
+
+.viewer {
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: none;
+  color: #fff;
+  background: rgba(20, 20, 24, 0.92);
+}
+
+.viewer::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.viewer[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.viewer-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 50px 60px 10px;
+}
+
+.viewer-body img,
+.viewer-body video {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.viewer-body iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 700px;
+  border: none;
+  background: #fff;
+}
+
+.viewer-bar {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  align-items: center;
+  padding: 12px 20px 18px;
+  font-size: 15px;
+}
+
+.viewer-name {
+  overflow: hidden;
+  font-weight: 700;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.viewer-open {
+  flex: none;
+  color: #a0d4e4;
+}
+
+.viewer button {
+  position: absolute;
+  border: none;
+  border-radius: 3px;
+  color: #fff;
+  background: rgba(55, 55, 67, 0.8);
+  font-size: 36px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.viewer button:hover,
+.viewer button:focus-visible {
+  background: #42424e;
+}
+
+.viewer-close {
+  top: 10px;
+  right: 10px;
+  width: 44px;
+  height: 44px;
+}
+
+.viewer-prev,
+.viewer-next {
+  top: 50%;
+  width: 44px;
+  height: 64px;
+  transform: translateY(-50%);
+}
+
+.viewer-prev {
+  left: 8px;
+}
+
+.viewer-next {
+  right: 8px;
+}
+
+/* ---------- motion and small screens ---------- */
+
+@keyframes showSlowly {
+  from { transform: scale(1.2); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .data.animated,
+  .nothingfound {
+    animation: none;
+  }
+}
+
+@media (max-width: 965px) {
+  .filemanager {
+    margin: 30px auto 0;
+    padding: 1px;
+  }
+
+  .data li {
+    width: 100%;
+    margin: 5px 0;
+  }
+
+  .button {
+    width: calc(50% - 10px);
+    margin: 20px 0 0;
+  }
+
+  .button + .button {
+    margin-left: 10px;
+  }
+
+  .search.open {
+    left: 0;
+  }
+
+  .search.open input[type="search"] {
+    width: 100%;
+  }
+
+  .viewer-body {
+    padding: 50px 8px 8px;
+  }
+
+  .viewer-body iframe {
+    min-height: 0;
+  }
+}

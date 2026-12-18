@@ -1,0 +1,7 @@
+# Build context: Cargo files, src/, tests/, static/ and images/ only.
+.git/
+.github/
+target/
+sample-files/
+.env
+*.md

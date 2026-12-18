@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Files</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <main class="filemanager">
+    <div class="search">
+      <label class="visually-hidden" for="search">Find a file</label>
+      <input id="search" type="search" placeholder="Find a file.." autocomplete="off">
+      <button class="search-toggle" type="button" aria-label="Search" aria-controls="search"></button>
+    </div>
+
+    <nav class="breadcrumbs" aria-label="Folder path"></nav>
+
+    <a class="button" id="backButton" href="#">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg>
+      Go Back
+    </a>
+    <a class="button" id="homeButton" href="#">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 12h3v8h6v-6h2v6h6v-8h3z"/></svg>
+      Home
+    </a>
+
+    <ul class="data" aria-live="polite"></ul>
+
+    <div class="nothingfound" hidden>
+      <div class="nofiles"></div>
+      <span>No files here.</span>
+    </div>
+
+    <p class="load-error" hidden>Could not load the file list. Try again shortly.</p>
+  </main>
+
+  <dialog class="viewer" aria-label="Preview">
+    <div class="viewer-body"></div>
+    <div class="viewer-bar">
+      <span class="viewer-name"></span>
+      <a class="viewer-open" target="_blank" rel="noopener">Open original</a>
+    </div>
+    <button class="viewer-prev" type="button" aria-label="Previous image">&#8249;</button>
+    <button class="viewer-next" type="button" aria-label="Next image">&#8250;</button>
+    <button class="viewer-close" type="button" aria-label="Close preview">&times;</button>
+  </dialog>
+</body>
+</html>
